@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#5b4bdb">
+    <title>FindIt — Lost & Found Community</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Main navigation">
+            <a class="brand" href="#home" aria-label="FindIt home"><span class="brand-mark">F</span> FindIt<span class="brand-dot">.</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#lostItems">Lost items</a>
+                <a href="#foundItems">Found items</a>
+                <a href="#report">Report an item</a>
+            </div>
+            <a class="nav-cta" href="#report">＋ Report item</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-glow glow-one"></div><div class="hero-glow glow-two"></div>
+            <div class="container hero-content">
+                <div class="eyebrow"><span class="pulse"></span> A little help goes a long way</div>
+                <h1>Lost something?<br><span>Let's bring it home.</span></h1>
+                <p class="hero-copy">A simple community space to report missing belongings, share found items, and help people reconnect with what matters.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#report" data-prefill-status="Lost">I lost something <span>→</span></a>
+                    <a class="button button-light" href="#report" data-prefill-status="Found">I found something <span>→</span></a>
+                </div>
+                <div class="hero-note"><span>✓</span> Easy to report <span>✓</span> Search in seconds <span>✓</span> Community powered</div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+                <div class="float-card card-wallet"><span class="float-icon">👛</span><span><b>Wallet found</b><small>Library entrance</small></span><i>✓</i></div>
+                <div class="float-card card-keys"><span class="float-icon">🔑</span><span><b>Keys missing</b><small>Last seen: Canteen</small></span><i>?</i></div>
+                <div class="hero-circle"><span>🔎</span></div>
+            </div>
+        </section>
+
+        <section class="stats container" aria-label="Community summary">
+            <div><strong id="totalCount">0</strong><span>Total reports</span></div>
+            <div><strong id="lostCount">0</strong><span>Lost items</span></div>
+            <div><strong id="foundCount">0</strong><span>Found items</span></div>
+            <div><strong>1</strong><span>Community, together</span></div>
+        </section>
+
+        <section class="search-area section container" id="browse">
+            <div class="section-heading">
+                <div><span class="eyebrow">Browse reports</span><h2>What are you looking for?</h2><p>Search by item name, category, or location.</p></div>
+            </div>
+            <div class="search-panel">
+                <span class="search-symbol">⌕</span>
+                <input id="searchInput" type="search" placeholder="Try “blue bottle” or “library”..." autocomplete="off">
+                <button class="button button-primary" id="searchButton" type="button">Search</button>
+                <button class="clear-search" id="clearSearch" type="button">Clear</button>
+            </div>
+            <div class="browse-toolbar">
+                <div class="filter-tabs" role="group" aria-label="Filter items">
+                    <button class="filter-tab active" type="button" data-filter="All">All reports <span id="allTabCount">0</span></button>
+                    <button class="filter-tab" type="button" data-filter="Lost">Lost <span id="lostTabCount">0</span></button>
+                    <button class="filter-tab" type="button" data-filter="Found">Found <span id="foundTabCount">0</span></button>
+                </div>
+                <label class="sort-control">Sort:
+                    <select id="sortSelect"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="az">Name A–Z</option></select>
+                </label>
+            </div>
+            <div id="resultsSummary" class="results-summary" aria-live="polite"></div>
+            <div id="itemsGrid" class="items-grid"></div>
+            <div id="emptyState" class="empty-state" hidden>
+                <div class="empty-illustration">🧭</div><h3>No matching reports yet</h3><p>Try another search, or add a report to help the community.</p>
+                <a class="button button-primary" href="#report">Report an item</a>
+            </div>
+        </section>
+
+        <section class="how-section">
+            <div class="container section">
+                <div class="section-heading centered"><span class="eyebrow">How FindIt works</span><h2>Three small steps. One big relief.</h2><p>Make it easier for a lost item to find its way back.</p></div>
+                <div class="steps-grid">
+                    <article class="step-card"><div class="step-number">01</div><div class="step-icon">📝</div><h3>Post a report</h3><p>Add the item name, where it was lost or found, a description, and an optional photo.</p></article>
+                    <article class="step-card"><div class="step-number">02</div><div class="step-icon">🔍</div><h3>Search the board</h3><p>Look through recent reports and filter them by Lost or Found status.</p></article>
+                    <article class="step-card"><div class="step-number">03</div><div class="step-icon">🤝</div><h3>Reconnect</h3><p>Open a report to view its details and use the information provided to follow up.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="report-section section container" id="report">
+            <div class="report-intro">
+                <span class="eyebrow">Help the community</span>
+                <h2>Make a report.<br><span>Make someone's day.</span></h2>
+                <p>Every useful detail helps. Add a clear description and, if possible, a photo so others can recognise the item.</p>
+                <div class="privacy-note"><span>🔒</span><span><b>Your reports stay on this browser.</b><br>This demo stores reports locally. It does not publish them to other devices.</span></div>
+            </div>
+            <form id="reportForm" class="report-form">
+                <div class="form-top"><div><span class="eyebrow">New report</span><h3>Item information</h3></div><span class="required-note">* Required</span></div>
+                <div class="form-grid">
+                    <div class="field field-full"><label for="itemName">Item name <span>*</span></label><input id="itemName" name="name" type="text" placeholder="e.g. Blue water bottle" maxlength="70" required></div>
+                    <div class="field"><label for="itemStatus">Report type <span>*</span></label><select id="itemStatus" name="status" required><option value="Lost">I lost this item</option><option value="Found">I found this item</option></select></div>
+                    <div class="field"><label for="itemCategory">Category <span>*</span></label><select id="itemCategory" name="category" required><option value="">Choose a category</option><option>Electronics</option><option>Books</option><option>Personal Belongings</option><option>Clothing</option><option>Keys & Cards</option><option>Accessories</option><option>Other</option></select></div>
+                    <div class="field field-full"><label for="itemLocation">Location <span>*</span></label><input id="itemLocation" name="location" type="text" placeholder="Where was it lost or found?" maxlength="100" required></div>
+                    <div class="field field-full"><label for="itemDescription">Description <span>*</span></label><textarea id="itemDescription" name="description" rows="4" placeholder="Colour, brand, identifying marks, date or other helpful details..." maxlength="500" required></textarea><small class="field-hint">Avoid sharing sensitive personal information.</small></div>
+                    <div class="field field-full"><label for="itemImage">Item photo <span class="optional">(optional)</span></label><label class="upload-box" for="itemImage"><span class="upload-icon">＋</span><span><b>Choose an image</b><small>JPG, PNG, GIF or WebP · up to 2 MB</small></span><span class="upload-action">Browse</span></label><input class="visually-hidden" id="itemImage" name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><div id="imagePreview" class="image-preview" hidden><img id="previewImage" alt="Selected item preview"><button type="button" id="removeImage" class="remove-image">Remove photo</button></div></div>
+                </div>
+                <button class="button button-primary submit-button" type="submit">Publish report <span>→</span></button>
+                <p class="form-message" id="formMessage" role="status"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner"><a class="brand footer-brand" href="#home"><span class="brand-mark">F</span> FindIt<span class="brand-dot">.</span></a><p>Helping good things find their way home.</p><span>© 2026 FindIt. Made for the community.</span></div>
+    </footer>
+
+    <dialog id="detailsDialog" class="details-dialog">
+        <button class="dialog-close" id="closeDialog" aria-label="Close details">×</button>
+        <div id="dialogContent"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+</body>
+</html>
